@@ -1,0 +1,7 @@
+# Never commit credentials or large binaries
+kaggle.json
+*.h5
+*.keras
+data/
+__pycache__/
+.ipynb_checkpoints/
