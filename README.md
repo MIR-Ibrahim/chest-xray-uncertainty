@@ -1,6 +1,6 @@
 # Uncertainty-aware chest X-ray diagnosis
 
-**Status:** in progress (started December 2026). Step 1 has run on the real model and test X-rays (Kaggle GPU, 6 Dec 2026); a CPU pilot adds a deep-ensemble comparison.
+**Status:** version 1 complete (December 2026): the MC dropout study of my trained model on the test X-rays (Kaggle GPU, 6 Dec 2026) and a CPU pilot with a deep-ensemble comparison. Steps 2–5 in the plan below are possible extensions.
 **Author:** Muhammad Ibrahim, MS Data Science, IQRA University, Karachi
 
 This project extends my *Advanced Deep Learning* final project (IQRA University, 2025): a VGG16-based classifier for chest X-rays (COVID-19, pneumonia, normal), deployed as a FastAPI service in Docker. A model that is wrong with high confidence is dangerous in a clinic. The question here is whether the classifier knows when it might be wrong, and whether it can tell *why*: because the image itself is ambiguous (aleatoric uncertainty) or because the model lacks knowledge (epistemic uncertainty).
@@ -17,12 +17,12 @@ This project extends my *Advanced Deep Learning* final project (IQRA University,
 
 | Step | What | Status |
 |---|---|---|
-| 0 | Pilot: the same classifier head (Dense 256, dropout 0.5) written from scratch in NumPy, trained on 8×8 digits; MC dropout vs a 5-network deep ensemble | **Done, first results below** (`pilot/mc_dropout_digits.py`) |
+| 0 | Pilot: the same classifier head (Dense 256, dropout 0.5) written from scratch in NumPy, trained on 8×8 digits; MC dropout vs a 5-network deep ensemble | **Done, results below** (`pilot/mc_dropout_digits.py`) |
 | 1 | MC dropout on the trained model: calibration, selective prediction, per-class uncertainty, noise and blur shift | **Done, results below** (`notebooks/01_mc_dropout_baseline.ipynb`, run on Kaggle) |
-| 2 | Deep ensemble of 5 retrained classifier heads | Planned |
-| 3 | Last-layer Laplace approximation | Planned |
-| 4 | Uncertainty decomposition on CIFAR-10N vs human disagreement | Planned |
-| 5 | Short report (4–6 pages, LaTeX) | Planned |
+| 2 | Deep ensemble of 5 retrained classifier heads | Possible extension |
+| 3 | Last-layer Laplace approximation | Possible extension |
+| 4 | Uncertainty decomposition on CIFAR-10N vs human disagreement | Possible extension |
+| 5 | Short report (4–6 pages, LaTeX) | Possible extension |
 
 ## How to run step 1 again (Kaggle, free GPU)
 
@@ -54,7 +54,7 @@ Run with `python pilot/mc_dropout_digits.py` (about 20 seconds; NumPy and scikit
 
 ![Aleatoric and epistemic uncertainty under input noise](results/pilot_noise.png)
 
-What the pilot shows so far:
+What the pilot shows:
 
 - **MC dropout made the network under-confident** (mean confidence 0.94 vs accuracy 0.98), which doubled the calibration error; the deep ensemble kept calibration close to the single network and had the best NLL and Brier score.
 - **Uncertainty catches mistakes well** (AUROC about 0.96 for all three), so referring the least certain cases to a human works on in-distribution data.
