@@ -1,26 +1,161 @@
 {
   "provenance": "Numbers copied from the printed output of notebooks/01_mc_dropout_baseline.ipynb, run interactively on Kaggle on 6 Dec 2026 (private notebook mibrahimrajput/chest-xray-uncertainty-mc-dropout, quick-saved version 'Interactive GPU run with outputs (6 Dec 2026)'). Full-precision values are in results/01_mc_dropout.json of that run.",
-  "environment": {"tensorflow": "2.21.0", "keras": "3.13.2", "accelerator": "2 x NVIDIA T4", "T_mc": 50, "seed": 42},
-  "model": {"file": "model.h5 (Advanced Deep Learning final project, 2025)", "loaded_with": "keras.models.load_model", "trainable_params": 6423555, "non_trainable_params": 14714688},
-  "test_data": {"dataset": "prashant268/chest-xray-covid19-pneumonia, Data/test", "n": 1288, "counts": {"COVID19": 116, "NORMAL": 317, "PNEUMONIA": 855}},
-  "deterministic": {"accuracy": 0.9658, "nll": 0.1171, "brier": 0.0532, "ece_15": 0.0213, "mce_15": 0.4635, "aurc_total_entropy": 0.0028, "auroc_error_total_entropy": 0.9429},
-  "mc_dropout_T50": {"accuracy": 0.9666, "nll": 0.0942, "brier": 0.0507, "ece_15": 0.0090, "mce_15": 0.4716, "aurc_total_entropy": 0.0029, "auroc_error_total_entropy": 0.9390,
-                     "mean_total": 0.0607, "mean_aleatoric": 0.0397, "mean_epistemic": 0.0210, "auroc_error_aleatoric": 0.9388, "auroc_error_epistemic": 0.9356},
+  "environment": {
+    "tensorflow": "2.21.0",
+    "keras": "3.13.2",
+    "accelerator": "2 x NVIDIA T4",
+    "T_mc": 50,
+    "seed": 42
+  },
+  "model": {
+    "file": "model.h5 (Advanced Deep Learning final project, 2025)",
+    "loaded_with": "keras.models.load_model",
+    "trainable_params": 6423555,
+    "non_trainable_params": 14714688,
+    "training": "Trained in my 2025 Kaggle notebook Classification/Ibrahim-73443 on prashant268/chest-xray-covid19-pneumonia Data/train (5,144 images): frozen ImageNet VGG16 + Flatten + Dense(256, relu) + Dropout(0.5) + Dense(3, softmax), Adam 1e-4, 50 epochs, batch 32, no validation data, no early stopping; evaluated afterwards on Data/test (1,288 images)."
+  },
+  "test_data": {
+    "dataset": "prashant268/chest-xray-covid19-pneumonia, Data/test",
+    "n": 1288,
+    "counts": {
+      "COVID19": 116,
+      "NORMAL": 317,
+      "PNEUMONIA": 855
+    }
+  },
+  "deterministic": {
+    "accuracy": 0.9658,
+    "nll": 0.1171,
+    "brier": 0.0532,
+    "ece_15": 0.0213,
+    "mce_15": 0.4635,
+    "aurc_total_entropy": 0.0028,
+    "auroc_error_total_entropy": 0.9429
+  },
+  "mc_dropout_T50": {
+    "accuracy": 0.9666,
+    "nll": 0.0942,
+    "brier": 0.0507,
+    "ece_15": 0.009,
+    "mce_15": 0.4716,
+    "aurc_total_entropy": 0.0029,
+    "auroc_error_total_entropy": 0.939,
+    "mean_total": 0.0607,
+    "mean_aleatoric": 0.0397,
+    "mean_epistemic": 0.021,
+    "auroc_error_aleatoric": 0.9388,
+    "auroc_error_epistemic": 0.9356
+  },
   "per_class_mc": {
-    "COVID19": {"n": 116, "accuracy": 0.9569, "mean_aleatoric": 0.0597, "mean_epistemic": 0.0449},
-    "NORMAL": {"n": 317, "accuracy": 0.9779, "mean_aleatoric": 0.0351, "mean_epistemic": 0.0194},
-    "PNEUMONIA": {"n": 855, "accuracy": 0.9637, "mean_aleatoric": 0.0387, "mean_epistemic": 0.0183}
+    "COVID19": {
+      "n": 116,
+      "accuracy": 0.9569,
+      "mean_aleatoric": 0.0597,
+      "mean_epistemic": 0.0449
+    },
+    "NORMAL": {
+      "n": 317,
+      "accuracy": 0.9779,
+      "mean_aleatoric": 0.0351,
+      "mean_epistemic": 0.0194
+    },
+    "PNEUMONIA": {
+      "n": 855,
+      "accuracy": 0.9637,
+      "mean_aleatoric": 0.0387,
+      "mean_epistemic": 0.0183
+    }
   },
   "shift_400_images_mc": [
-    {"corruption": "noise", "level": 0,    "accuracy": 0.9725, "ece_15": 0.0159, "mean_total": 0.0534, "mean_aleatoric": 0.0351, "mean_epistemic": 0.0183},
-    {"corruption": "noise", "level": 0.05, "accuracy": 0.955,  "ece_15": 0.0228, "mean_total": 0.0875, "mean_aleatoric": 0.0564, "mean_epistemic": 0.0311},
-    {"corruption": "noise", "level": 0.1,  "accuracy": 0.965,  "ece_15": 0.0146, "mean_total": 0.1025, "mean_aleatoric": 0.0628, "mean_epistemic": 0.0397},
-    {"corruption": "noise", "level": 0.2,  "accuracy": 0.745,  "ece_15": 0.1545, "mean_total": 0.2762, "mean_aleatoric": 0.1591, "mean_epistemic": 0.1171},
-    {"corruption": "noise", "level": 0.3,  "accuracy": 0.5825, "ece_15": 0.2479, "mean_total": 0.3694, "mean_aleatoric": 0.2232, "mean_epistemic": 0.1462},
-    {"corruption": "blur",  "level": 0,    "accuracy": 0.9725, "ece_15": 0.0140, "mean_total": 0.0530, "mean_aleatoric": 0.0343, "mean_epistemic": 0.0186},
-    {"corruption": "blur",  "level": 1,    "accuracy": 0.8825, "ece_15": 0.0720, "mean_total": 0.1407, "mean_aleatoric": 0.0873, "mean_epistemic": 0.0534},
-    {"corruption": "blur",  "level": 2,    "accuracy": 0.675,  "ece_15": 0.2034, "mean_total": 0.2796, "mean_aleatoric": 0.1739, "mean_epistemic": 0.1057},
-    {"corruption": "blur",  "level": 3,    "accuracy": 0.3575, "ece_15": 0.4097, "mean_total": 0.4655, "mean_aleatoric": 0.2856, "mean_epistemic": 0.1799},
-    {"corruption": "blur",  "level": 5,    "accuracy": 0.125,  "ece_15": 0.6867, "mean_total": 0.4353, "mean_aleatoric": 0.2739, "mean_epistemic": 0.1614}
+    {
+      "corruption": "noise",
+      "level": 0,
+      "accuracy": 0.9725,
+      "ece_15": 0.0159,
+      "mean_total": 0.0534,
+      "mean_aleatoric": 0.0351,
+      "mean_epistemic": 0.0183
+    },
+    {
+      "corruption": "noise",
+      "level": 0.05,
+      "accuracy": 0.955,
+      "ece_15": 0.0228,
+      "mean_total": 0.0875,
+      "mean_aleatoric": 0.0564,
+      "mean_epistemic": 0.0311
+    },
+    {
+      "corruption": "noise",
+      "level": 0.1,
+      "accuracy": 0.965,
+      "ece_15": 0.0146,
+      "mean_total": 0.1025,
+      "mean_aleatoric": 0.0628,
+      "mean_epistemic": 0.0397
+    },
+    {
+      "corruption": "noise",
+      "level": 0.2,
+      "accuracy": 0.745,
+      "ece_15": 0.1545,
+      "mean_total": 0.2762,
+      "mean_aleatoric": 0.1591,
+      "mean_epistemic": 0.1171
+    },
+    {
+      "corruption": "noise",
+      "level": 0.3,
+      "accuracy": 0.5825,
+      "ece_15": 0.2479,
+      "mean_total": 0.3694,
+      "mean_aleatoric": 0.2232,
+      "mean_epistemic": 0.1462
+    },
+    {
+      "corruption": "blur",
+      "level": 0,
+      "accuracy": 0.9725,
+      "ece_15": 0.014,
+      "mean_total": 0.053,
+      "mean_aleatoric": 0.0343,
+      "mean_epistemic": 0.0186
+    },
+    {
+      "corruption": "blur",
+      "level": 1,
+      "accuracy": 0.8825,
+      "ece_15": 0.072,
+      "mean_total": 0.1407,
+      "mean_aleatoric": 0.0873,
+      "mean_epistemic": 0.0534
+    },
+    {
+      "corruption": "blur",
+      "level": 2,
+      "accuracy": 0.675,
+      "ece_15": 0.2034,
+      "mean_total": 0.2796,
+      "mean_aleatoric": 0.1739,
+      "mean_epistemic": 0.1057
+    },
+    {
+      "corruption": "blur",
+      "level": 3,
+      "accuracy": 0.3575,
+      "ece_15": 0.4097,
+      "mean_total": 0.4655,
+      "mean_aleatoric": 0.2856,
+      "mean_epistemic": 0.1799
+    },
+    {
+      "corruption": "blur",
+      "level": 5,
+      "accuracy": 0.125,
+      "ece_15": 0.6867,
+      "mean_total": 0.4353,
+      "mean_aleatoric": 0.2739,
+      "mean_epistemic": 0.1614
+    }
   ]
 }

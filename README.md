@@ -84,7 +84,7 @@ What step 1 shows:
 - **Uncertainty flags mistakes well** (AUROC 0.94), so referring the least certain X-rays to a radiologist is a realistic use.
 - **The model is least sure about COVID-19**, the rarest class in the test set (116 images): its epistemic uncertainty is 2.3–2.5 times that of normal or pneumonia X-rays, and its accuracy is the lowest (95.7%).
 - **Uncertainty rises with mild corruption but fails under severe blur.** Both parts grow with noise and blur up to blur σ = 3. At σ = 5, accuracy falls to 12.5% (below the 33% of guessing) with a calibration error of 0.69, yet uncertainty is *lower* than at σ = 3: the model is confidently wrong. This matches the rotated-digit failure in the pilot and is the clinically dangerous case.
-- **Caveat:** I still need to confirm that the 2025 model was trained on this dataset's own training split; if it was trained on a different split of the same images, some test X-rays could have been seen in training.
+- **These are clean held-out results.** My 2025 training notebook (Kaggle, `Classification/Ibrahim-73443`) trains on the same dataset's `train` folder (5,144 X-rays) for 50 epochs with no validation data and no early stopping, then evaluates once on the `test` folder (1,288 X-rays). The test X-rays were never used for training or for choosing the model.
 
 ## Related work that motivates this project
 
