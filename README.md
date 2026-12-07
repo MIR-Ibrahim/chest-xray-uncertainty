@@ -3,7 +3,7 @@
 **Status:** version 1 complete (December 2026): the MC dropout study of my trained model on the test X-rays (Kaggle GPU, 6 Dec 2026) and a CPU pilot with a deep-ensemble comparison. Steps 2–5 in the plan below are possible extensions.
 **Author:** Muhammad Ibrahim, MS Data Science, IQRA University, Karachi
 
-This project extends my *Advanced Deep Learning* final project (IQRA University, 2025): a VGG16-based classifier for chest X-rays (COVID-19, pneumonia, normal), deployed as a FastAPI service in Docker. A model that is wrong with high confidence is dangerous in a clinic. The question here is whether the classifier knows when it might be wrong, and whether it can tell *why*: because the image itself is ambiguous (aleatoric uncertainty) or because the model lacks knowledge (epistemic uncertainty).
+This project extends my *Advanced Deep Learning* final project (IQRA University, Fall 2025): a VGG16-based classifier for chest X-rays (COVID-19, pneumonia, normal), deployed as a FastAPI service in Docker. A model that is wrong with high confidence is dangerous in a clinic. The question here is whether the classifier knows when it might be wrong, and whether it can tell *why*: because the image itself is ambiguous (aleatoric uncertainty) or because the model lacks knowledge (epistemic uncertainty).
 
 ## Research questions
 
